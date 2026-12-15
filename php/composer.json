@@ -1,0 +1,43 @@
+{
+  "name": "crawlora/songkick",
+  "description": "PHP client for Crawlora's hosted Songkick API. Access concert discovery, artist tour dates and gigographies, venues, and festivals.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "songkick",
+    "songkick-api",
+    "songkick-scraper",
+    "songkick-data",
+    "songkick-concert-discovery",
+    "songkick-venues",
+    "songkick-festivals"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Songkick\\": "src/Crawlora/Songkick/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Songkick\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=songkick-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-songkick",
+    "docs": "https://github.com/Crawlora-org/crawlora-songkick/blob/main/php/README.md"
+  }
+}

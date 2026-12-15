@@ -1,0 +1,1005 @@
+{
+  "platform": "songkick",
+  "operationCount": 22,
+  "operationIds": [
+    "songkick-artist",
+    "songkick-artist-calendar",
+    "songkick-artist-gigography",
+    "songkick-artist-media",
+    "songkick-event",
+    "songkick-festival",
+    "songkick-festivals",
+    "songkick-filters",
+    "songkick-genre-guide",
+    "songkick-leaderboard",
+    "songkick-livestreams",
+    "songkick-media",
+    "songkick-metro-calendar",
+    "songkick-metros",
+    "songkick-search",
+    "songkick-similar-concerts",
+    "songkick-sitemap",
+    "songkick-sitemap-file",
+    "songkick-suggestions",
+    "songkick-venue",
+    "songkick-venue-calendar",
+    "songkick-venue-gigography"
+  ],
+  "methods": {
+    "artist_calendar": "songkick-artist-calendar",
+    "artist_gigography": "songkick-artist-gigography",
+    "leaderboard": "songkick-leaderboard",
+    "artist_media": "songkick-artist-media",
+    "artist": "songkick-artist",
+    "similar_concerts": "songkick-similar-concerts",
+    "event": "songkick-event",
+    "festivals": "songkick-festivals",
+    "festival": "songkick-festival",
+    "filters": "songkick-filters",
+    "genre_guide": "songkick-genre-guide",
+    "livestreams": "songkick-livestreams",
+    "media": "songkick-media",
+    "metros": "songkick-metros",
+    "metro_calendar": "songkick-metro-calendar",
+    "search": "songkick-search",
+    "sitemap": "songkick-sitemap",
+    "sitemap_file": "songkick-sitemap-file",
+    "suggestions": "songkick-suggestions",
+    "venue_calendar": "songkick-venue-calendar",
+    "venue_gigography": "songkick-venue-gigography",
+    "venue": "songkick-venue"
+  },
+  "operations": {
+    "songkick-artist-calendar": {
+      "id": "songkick-artist-calendar",
+      "method": "GET",
+      "path": "/songkick/artists/calendar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "artist",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric artist ID or canonical slug from the Songkick artist URL",
+          "in": "query",
+          "name": "artist",
+          "required": true,
+          "type": "string",
+          "x-example": "253846-radiohead"
+        },
+        {
+          "description": "Page number from the artist calendar",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-artist-gigography": {
+      "id": "songkick-artist-gigography",
+      "method": "GET",
+      "path": "/songkick/artists/gigography",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "artist",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric artist ID or canonical slug from the Songkick artist URL",
+          "in": "query",
+          "name": "artist",
+          "required": true,
+          "type": "string",
+          "x-example": "253846-radiohead"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-leaderboard": {
+      "id": "songkick-leaderboard",
+      "method": "GET",
+      "path": "/songkick/artists/leaderboard",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "board",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "trending_artists",
+            "popular_artists"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Artist leaderboard",
+          "enum": [
+            "trending_artists",
+            "popular_artists"
+          ],
+          "in": "query",
+          "name": "board",
+          "required": true,
+          "type": "string",
+          "x-example": "trending_artists"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-artist-media": {
+      "id": "songkick-artist-media",
+      "method": "GET",
+      "path": "/songkick/artists/media",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "artist",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "photo",
+            "video"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric artist ID or canonical slug from the Songkick artist URL",
+          "in": "query",
+          "name": "artist",
+          "required": true,
+          "type": "string",
+          "x-example": "253846-radiohead"
+        },
+        {
+          "description": "Media kind",
+          "enum": [
+            "photo",
+            "video"
+          ],
+          "in": "query",
+          "name": "kind",
+          "required": true,
+          "type": "string",
+          "x-example": "photo"
+        },
+        {
+          "description": "Page beginning at one",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Page size. Defaults to four photos or two videos.",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 1,
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-artist": {
+      "id": "songkick-artist",
+      "method": "GET",
+      "path": "/songkick/artists/profile",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "artist",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric artist ID or canonical slug from the Songkick artist URL",
+          "in": "query",
+          "name": "artist",
+          "required": true,
+          "type": "string",
+          "x-example": "253846-radiohead"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-similar-concerts": {
+      "id": "songkick-similar-concerts",
+      "method": "GET",
+      "path": "/songkick/concerts/similar-to",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "artist",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Artist ID from the sitemap or canonical ID and slug, such as 8-lola-ponce",
+          "in": "query",
+          "name": "artist",
+          "required": true,
+          "type": "string",
+          "x-example": "253846-radiohead"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-event": {
+      "id": "songkick-event",
+      "method": "GET",
+      "path": "/songkick/events/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "kind",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "concert",
+            "festival",
+            "livestream"
+          ]
+        },
+        {
+          "name": "event",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "festival",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Type of event URL",
+          "enum": [
+            "concert",
+            "festival",
+            "livestream"
+          ],
+          "in": "query",
+          "name": "kind",
+          "required": true,
+          "type": "string",
+          "x-example": "concert"
+        },
+        {
+          "description": "Numeric event ID or canonical slug",
+          "in": "query",
+          "name": "event",
+          "required": true,
+          "type": "string",
+          "x-example": "43402127-radiohead-at-rac-arena"
+        },
+        {
+          "description": "Parent festival series ID or canonical slug required for a festival occurrence",
+          "in": "query",
+          "name": "festival",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-festivals": {
+      "id": "songkick-festivals",
+      "method": "GET",
+      "path": "/songkick/festivals",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Country slug advertised in the festival directory",
+          "in": "query",
+          "name": "country",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-festival": {
+      "id": "songkick-festival",
+      "method": "GET",
+      "path": "/songkick/festivals/series",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "festival",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric series ID or canonical slug from the Songkick festival URL",
+          "in": "query",
+          "name": "festival",
+          "required": true,
+          "type": "string",
+          "x-example": "3641331-american-express-presents-bst-hyde-park"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-filters": {
+      "id": "songkick-filters",
+      "method": "GET",
+      "path": "/songkick/filters",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-genre-guide": {
+      "id": "songkick-genre-guide",
+      "method": "GET",
+      "path": "/songkick/genres/guide",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "rock",
+            "hip-hop",
+            "pop",
+            "metal",
+            "electronic",
+            "country",
+            "comedy"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Published global genre guide value from songkick-filters",
+          "enum": [
+            "rock",
+            "hip-hop",
+            "pop",
+            "metal",
+            "electronic",
+            "country",
+            "comedy"
+          ],
+          "in": "query",
+          "name": "genre",
+          "required": true,
+          "type": "string",
+          "x-example": "rock"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-livestreams": {
+      "id": "songkick-livestreams",
+      "method": "GET",
+      "path": "/songkick/livestreams",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-media": {
+      "id": "songkick-media",
+      "method": "GET",
+      "path": "/songkick/media/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "kind",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "photo",
+            "video"
+          ]
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Media kind",
+          "enum": [
+            "photo",
+            "video"
+          ],
+          "in": "query",
+          "name": "kind",
+          "required": true,
+          "type": "string",
+          "x-example": "photo"
+        },
+        {
+          "description": "Numeric media ID from an artist gallery or preview",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "39580911"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-metros": {
+      "id": "songkick-metros",
+      "method": "GET",
+      "path": "/songkick/metros",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-metro-calendar": {
+      "id": "songkick-metro-calendar",
+      "method": "GET",
+      "path": "/songkick/metros/calendar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "metro",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "rock",
+            "comedy",
+            "pop",
+            "hip-hop",
+            "r-and-b",
+            "indie-alternative",
+            "electronic",
+            "country",
+            "classical",
+            "metal",
+            "latin",
+            "folk",
+            "jazz",
+            "funk-soul",
+            "reggae"
+          ]
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "max_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric metro ID or canonical slug from the metro index",
+          "in": "query",
+          "name": "metro",
+          "required": true,
+          "type": "string",
+          "x-example": "24426-uk-london"
+        },
+        {
+          "description": "Genre selector",
+          "enum": [
+            "rock",
+            "comedy",
+            "pop",
+            "hip-hop",
+            "r-and-b",
+            "indie-alternative",
+            "electronic",
+            "country",
+            "classical",
+            "metal",
+            "latin",
+            "folk",
+            "jazz",
+            "funk-soul",
+            "reggae"
+          ],
+          "in": "query",
+          "name": "genre",
+          "type": "string"
+        },
+        {
+          "description": "One of the currently published periods for this metro",
+          "in": "query",
+          "name": "period",
+          "type": "string",
+          "x-example": "this-weekend"
+        },
+        {
+          "description": "Inclusive first date in YYYY-MM-DD form",
+          "in": "query",
+          "name": "min_date",
+          "type": "string"
+        },
+        {
+          "description": "Inclusive last date in YYYY-MM-DD form",
+          "in": "query",
+          "name": "max_date",
+          "type": "string"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-search": {
+      "id": "songkick-search",
+      "method": "GET",
+      "path": "/songkick/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "events",
+            "past_events",
+            "artists",
+            "venues",
+            "cities"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "radiohead"
+        },
+        {
+          "description": "Result type. Omission or an empty value selects all results",
+          "enum": [
+            "events",
+            "past_events",
+            "artists",
+            "venues",
+            "cities"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-sitemap": {
+      "id": "songkick-sitemap",
+      "method": "GET",
+      "path": "/songkick/sitemaps",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-sitemap-file": {
+      "id": "songkick-sitemap-file",
+      "method": "GET",
+      "path": "/songkick/sitemaps/file",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "path",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact path from the published sitemap index, without the host",
+          "in": "query",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "/sitemap/artists.0.xml.gz"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-suggestions": {
+      "id": "songkick-suggestions",
+      "method": "GET",
+      "path": "/songkick/suggestions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Non-blank text from the public search box",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "radiohead"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-venue-calendar": {
+      "id": "songkick-venue-calendar",
+      "method": "GET",
+      "path": "/songkick/venues/calendar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "venue",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric venue ID or canonical slug from the Songkick venue URL",
+          "in": "query",
+          "name": "venue",
+          "required": true,
+          "type": "string",
+          "x-example": "17522-o2-academy-brixton"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-venue-gigography": {
+      "id": "songkick-venue-gigography",
+      "method": "GET",
+      "path": "/songkick/venues/gigography",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "venue",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric venue ID or canonical slug from the Songkick venue URL",
+          "in": "query",
+          "name": "venue",
+          "required": true,
+          "type": "string",
+          "x-example": "17522-o2-academy-brixton"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "songkick-venue": {
+      "id": "songkick-venue",
+      "method": "GET",
+      "path": "/songkick/venues/profile",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "venue",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric venue ID or canonical slug from the Songkick venue URL",
+          "in": "query",
+          "name": "venue",
+          "required": true,
+          "type": "string",
+          "x-example": "17522-o2-academy-brixton"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
