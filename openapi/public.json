@@ -1,0 +1,2611 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistBiography": {
+      "properties": {
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "standfirst": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistCalendarPage": {
+      "properties": {
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "past_events_preview": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "resource": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistProfile": {
+      "properties": {
+        "biography": {
+          "$ref": "#/definitions/songkick.ArtistBiography"
+        },
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "fans_tracking": {
+          "example": 2881990,
+          "type": "integer"
+        },
+        "live_reviews": {
+          "items": {
+            "$ref": "#/definitions/songkick.ArtistReview"
+          },
+          "type": "array"
+        },
+        "more_events_url": {
+          "type": "string"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "past_event_count": {
+          "example": 1093,
+          "type": "integer"
+        },
+        "photos": {
+          "$ref": "#/definitions/songkick.MediaPreview"
+        },
+        "related_artists": {
+          "items": {
+            "$ref": "#/definitions/songkick.ArtistRecommendation"
+          },
+          "type": "array"
+        },
+        "related_events": {
+          "items": {
+            "$ref": "#/definitions/songkick.EventRecommendation"
+          },
+          "type": "array"
+        },
+        "resource": {
+          "type": "object"
+        },
+        "stats": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/songkick.ArtistStats"
+            }
+          ],
+          "description": "Stats is the page's Stats panel: touring history, most-played cities,\nheadline numbers, popularity ranking and most frequent co-billed artists."
+        },
+        "status": {
+          "description": "Status is the tour badge in the page header (\"On tour\"); Verified is the\nheader's verified-artist flag; FansTracking is the number of fans who get\nconcert alerts; UpcomingEventCount and PastEventCount are the badges on\nthe \"Show all events\" and \"Show all past events\" actions.",
+          "example": "On tour",
+          "type": "string"
+        },
+        "upcoming_event_count": {
+          "example": 21,
+          "type": "integer"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "videos": {
+          "$ref": "#/definitions/songkick.MediaPreview"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistRecommendation": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/definitions/songkick.MediaImage"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistReview": {
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "avatar": {
+          "$ref": "#/definitions/songkick.MediaImage"
+        },
+        "id": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistStatCard": {
+      "properties": {
+        "kind": {
+          "description": "Kind is the stable card key: touring_history, most_played, in_numbers,\npopularity_ranking, appears_most_with, or a slug of an unknown heading.",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/songkick.ArtistStatRow"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title is the card heading as served (\"Touring history\").",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistStatRow": {
+      "properties": {
+        "count": {
+          "description": "Count is the numeric part of a \"NNx\" value.",
+          "type": "integer"
+        },
+        "current": {
+          "description": "Current marks the row that is the page's own artist or the current year.",
+          "type": "boolean"
+        },
+        "image": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/songkick.MediaImage"
+            }
+          ],
+          "description": "Image is the collaborator avatar."
+        },
+        "label": {
+          "description": "Label is the row name: the year, the city, the artist, the collaborator or the metric label.",
+          "type": "string"
+        },
+        "rank": {
+          "description": "Rank is the 1-based position for ranked rows (\"#2\" on the page).",
+          "type": "integer"
+        },
+        "url": {
+          "description": "URL is the absolute Songkick link of a city or artist row.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value is the displayed value text (\"21x\", \"767,461 miles\", \"5 months\").",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.ArtistStats": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/songkick.ArtistStatCard"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.Calendar": {
+      "properties": {
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "resource": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.Country": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.EventRecommendation": {
+      "properties": {
+        "artist": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/definitions/songkick.MediaImage"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.FestivalArtistLink": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.FestivalDirectory": {
+      "properties": {
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/songkick.Country"
+          },
+          "type": "array"
+        },
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "popular_festivals": {
+          "$ref": "#/definitions/songkick.FestivalHighlights"
+        },
+        "resource": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.FestivalHighlightCard": {
+      "properties": {
+        "artists": {
+          "items": {
+            "$ref": "#/definitions/songkick.FestivalArtistLink"
+          },
+          "type": "array"
+        },
+        "date_label": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string"
+        },
+        "festival": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/definitions/songkick.MediaImage"
+        },
+        "location": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.FestivalHighlights": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/songkick.FestivalHighlightCard"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.FestivalOccurrence": {
+      "properties": {
+        "date_time": {
+          "type": "string"
+        },
+        "primary_detail": {
+          "type": "string"
+        },
+        "secondary_detail": {
+          "type": "string"
+        },
+        "tertiary_detail": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.FestivalOccurrenceGroup": {
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "occurrences": {
+          "items": {
+            "$ref": "#/definitions/songkick.FestivalOccurrence"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.FestivalPage": {
+      "properties": {
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "past": {
+          "$ref": "#/definitions/songkick.FestivalOccurrenceGroup"
+        },
+        "popular_festivals": {
+          "$ref": "#/definitions/songkick.FestivalHighlights"
+        },
+        "resource": {
+          "type": "object"
+        },
+        "upcoming": {
+          "$ref": "#/definitions/songkick.FestivalOccurrenceGroup"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.FilterValues": {
+      "properties": {
+        "event_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "genre_guides": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "genres": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "leaderboards": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "search_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.GenreArtistCharts": {
+      "properties": {
+        "charts": {
+          "items": {
+            "$ref": "#/definitions/songkick.GenreGuideSection"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.GenreGuideCard": {
+      "properties": {
+        "image": {
+          "$ref": "#/definitions/songkick.MediaImage"
+        },
+        "name": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "string"
+        },
+        "review": {
+          "$ref": "#/definitions/songkick.ArtistReview"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.GenreGuidePage": {
+      "properties": {
+        "genre": {
+          "type": "string"
+        },
+        "introduction": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "nearby_concerts": {
+          "$ref": "#/definitions/songkick.GenreGuideSection"
+        },
+        "title": {
+          "type": "string"
+        },
+        "top_cities": {
+          "$ref": "#/definitions/songkick.GenreGuideSection"
+        },
+        "top_rated_artists": {
+          "$ref": "#/definitions/songkick.GenreGuideSection"
+        },
+        "top_venues": {
+          "$ref": "#/definitions/songkick.GenreGuideSection"
+        },
+        "trending_artists": {
+          "$ref": "#/definitions/songkick.GenreArtistCharts"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.GenreGuideSection": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/songkick.GenreGuideCard"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.LeaderboardPage": {
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/songkick.LeaderboardRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.LeaderboardRow": {
+      "properties": {
+        "artist": {
+          "type": "string"
+        },
+        "cells": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.MediaDetail": {
+      "properties": {
+        "artist_url": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "embed_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/definitions/songkick.MediaImage"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.MediaImage": {
+      "properties": {
+        "alt": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.MediaItem": {
+      "properties": {
+        "embed_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "thumbnail": {
+          "$ref": "#/definitions/songkick.MediaImage"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.MediaPage": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/songkick.MediaItem"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.MediaPreview": {
+      "properties": {
+        "featured_embed_url": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/songkick.MediaItem"
+          },
+          "type": "array"
+        },
+        "published_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.MetroCalendarPage": {
+      "properties": {
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "genres": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "periods": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "popular_tickets": {
+          "description": "PopularTickets is the \"Popular tickets\" carousel shown under the calendar\non the unfiltered first page; absent when the page has none.",
+          "items": {
+            "$ref": "#/definitions/songkick.MetroTicketCard"
+          },
+          "type": "array"
+        },
+        "resource": {
+          "type": "object"
+        },
+        "upcoming_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.MetroEntry": {
+      "properties": {
+        "genres": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "periods": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.MetroTicketCard": {
+      "properties": {
+        "artist": {
+          "type": "string"
+        },
+        "artist_id": {
+          "type": "string"
+        },
+        "artist_url": {
+          "type": "string"
+        },
+        "date": {
+          "example": "Tue 27 Apr 2027",
+          "type": "string"
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "event_url": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/definitions/songkick.MediaImage"
+        },
+        "location": {
+          "type": "string"
+        },
+        "venue": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.SearchHit": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.SearchPage": {
+      "properties": {
+        "next_page": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/songkick.SearchHit"
+          },
+          "type": "array"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.SimilarConcertArtist": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.SimilarConcertSection": {
+      "properties": {
+        "concerts": {
+          "items": {
+            "$ref": "#/definitions/songkick.EventRecommendation"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.SimilarConcertsPage": {
+      "properties": {
+        "artist": {
+          "$ref": "#/definitions/songkick.SimilarConcertArtist"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/songkick.SimilarConcertSection"
+          },
+          "type": "array"
+        },
+        "similar_artists": {
+          "items": {
+            "$ref": "#/definitions/songkick.SimilarConcertArtist"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.SitemapEntry": {
+      "properties": {
+        "last_modified": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.VenueFact": {
+      "properties": {
+        "label": {
+          "description": "Label is the row heading as served (\"Capacity\").",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the row's outbound link when it has one (the venue website).",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value is the row's text value (\"5,544\"); empty for link rows.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.VenueProfile": {
+      "properties": {
+        "description": {
+          "description": "Description is the \"Venue info\" text.",
+          "type": "string"
+        },
+        "events": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "facts": {
+          "description": "Facts lists the venue facts rows in page order.",
+          "items": {
+            "$ref": "#/definitions/songkick.VenueFact"
+          },
+          "type": "array"
+        },
+        "location": {
+          "description": "Location is the header location line as served (\"London, UK\"; the flag emoji is dropped).",
+          "example": "London, UK",
+          "type": "string"
+        },
+        "metro_url": {
+          "description": "MetroURL links the venue's metro-area page.",
+          "type": "string"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "past_concert_count": {
+          "example": 3629,
+          "type": "integer"
+        },
+        "photos": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/songkick.MediaPreview"
+            }
+          ],
+          "description": "Photos is the page's photo preview with its published count."
+        },
+        "resource": {
+          "type": "object"
+        },
+        "upcoming_concert_count": {
+          "description": "UpcomingConcertCount and PastConcertCount are the header stat counts.",
+          "example": 61,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "songkick.sourceObject": {
+      "additionalProperties": {},
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/songkick/artists/calendar": {
+      "get": {
+        "description": "List upcoming concerts from the artist’s tour calendar. Follow next_page to continue. Events retain published locations, times, and ticket links.",
+        "operationId": "songkick-artist-calendar",
+        "parameters": [
+          {
+            "description": "Numeric artist ID or canonical slug from the Songkick artist URL",
+            "in": "query",
+            "name": "artist",
+            "required": true,
+            "type": "string",
+            "x-example": "253846-radiohead"
+          },
+          {
+            "description": "Page number from the artist calendar",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.ArtistCalendarPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Songkick artist’s upcoming shows",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/artists/gigography": {
+      "get": {
+        "description": "List past concert records from the artist’s gigography, with venue, date and other published event fields. Provide a canonical artist slug and follow the next page when supplied.",
+        "operationId": "songkick-artist-gigography",
+        "parameters": [
+          {
+            "description": "Numeric artist ID or canonical slug from the Songkick artist URL",
+            "in": "query",
+            "name": "artist",
+            "required": true,
+            "type": "string",
+            "x-example": "253846-radiohead"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.Calendar"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Songkick artist’s past concerts",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/artists/leaderboard": {
+      "get": {
+        "description": "Read a page of the most popular or trending artists and return rank, canonical artist URL, and the published table cells. Follow the next page when supplied.",
+        "operationId": "songkick-leaderboard",
+        "parameters": [
+          {
+            "description": "Artist leaderboard",
+            "enum": [
+              "trending_artists",
+              "popular_artists"
+            ],
+            "in": "query",
+            "name": "board",
+            "required": true,
+            "type": "string",
+            "x-example": "trending_artists"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.LeaderboardPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Songkick artist leaderboard",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/artists/media": {
+      "get": {
+        "description": "List the photo or video gallery associated with a public artist. Use the canonical artist slug and choose a kind. Returns source media IDs, detail links, thumbnails, and video embed URLs when supplied.",
+        "operationId": "songkick-artist-media",
+        "parameters": [
+          {
+            "description": "Numeric artist ID or canonical slug from the Songkick artist URL",
+            "in": "query",
+            "name": "artist",
+            "required": true,
+            "type": "string",
+            "x-example": "253846-radiohead"
+          },
+          {
+            "description": "Media kind",
+            "enum": [
+              "photo",
+              "video"
+            ],
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "type": "string",
+            "x-example": "photo"
+          },
+          {
+            "description": "Page beginning at one",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Page size. Defaults to four photos or two videos.",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.MediaPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List photos or videos for a Songkick artist",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/artists/profile": {
+      "get": {
+        "description": "Get the artist profile and its event records, tour status, verified flag, fan and event counts, the Stats panel (touring history, most-played cities, popularity ranking, frequent co-billed artists), published biography, live reviews, related artists and events, and photo or video previews. Use the canonical artist slug from search, rankings, or a published artist file.",
+        "operationId": "songkick-artist",
+        "parameters": [
+          {
+            "description": "Numeric artist ID or canonical slug from the Songkick artist URL",
+            "in": "query",
+            "name": "artist",
+            "required": true,
+            "type": "string",
+            "x-example": "253846-radiohead"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.ArtistProfile"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Songkick artist profile",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/concerts/similar-to": {
+      "get": {
+        "description": "Read the public artist page heading and its named live concert sections. Returns published artist, local date, venue, artwork, and event links where available.",
+        "operationId": "songkick-similar-concerts",
+        "parameters": [
+          {
+            "description": "Artist ID from the sitemap or canonical ID and slug, such as 8-lola-ponce",
+            "in": "query",
+            "name": "artist",
+            "required": true,
+            "type": "string",
+            "x-example": "253846-radiohead"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.SimilarConcertsPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse a Songkick similar-concert page",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/events/lookup": {
+      "get": {
+        "description": "Get the native event record for a concert, festival occurrence or livestream, plus a page object with the event page's timeline, line-up, venue block, additional details, related events, live reviews and media previews when the page shows them. Provide the event slug and kind. Festival occurrences also require the parent series slug.",
+        "operationId": "songkick-event",
+        "parameters": [
+          {
+            "description": "Type of event URL",
+            "enum": [
+              "concert",
+              "festival",
+              "livestream"
+            ],
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "type": "string",
+            "x-example": "concert"
+          },
+          {
+            "description": "Numeric event ID or canonical slug",
+            "in": "query",
+            "name": "event",
+            "required": true,
+            "type": "string",
+            "x-example": "43402127-radiohead-at-rac-arena"
+          },
+          {
+            "description": "Parent festival series ID or canonical slug required for a festival occurrence",
+            "in": "query",
+            "name": "festival",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Songkick event",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/festivals": {
+      "get": {
+        "description": "Read the festival directory with upcoming event data, popular festival cards, and native country slugs and labels. Leave country unset to discover labels or use a listed country slug to select its directory.",
+        "operationId": "songkick-festivals",
+        "parameters": [
+          {
+            "description": "Country slug advertised in the festival directory",
+            "in": "query",
+            "name": "country",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.FestivalDirectory"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Songkick festivals and country filters",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/festivals/series": {
+      "get": {
+        "description": "Return native MusicEvent records and the source’s upcoming and past occurrence groups and popular festival cards for a festival series. Use the canonical series slug from a directory or sitemap.",
+        "operationId": "songkick-festival",
+        "parameters": [
+          {
+            "description": "Numeric series ID or canonical slug from the Songkick festival URL",
+            "in": "query",
+            "name": "festival",
+            "required": true,
+            "type": "string",
+            "x-example": "3641331-american-express-presents-bst-hyde-park"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.FestivalPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List events in a Songkick festival series",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/filters": {
+      "get": {
+        "description": "Get search types, music genres, global genre guide values, event kinds, media kinds, and artist leaderboards. Use songkick_metros for current periods and songkick_festivals for current festival country values.",
+        "operationId": "songkick-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.FilterValues"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Songkick parameter values",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/genres/guide": {
+      "get": {
+        "description": "Read the published worldwide venues, cities, and artist charts for one genre guide. Includes the nearby concerts and artist reviews published in the source page.",
+        "operationId": "songkick-genre-guide",
+        "parameters": [
+          {
+            "description": "Published global genre guide value from songkick-filters",
+            "enum": [
+              "rock",
+              "hip-hop",
+              "pop",
+              "metal",
+              "electronic",
+              "country",
+              "comedy"
+            ],
+            "in": "query",
+            "name": "genre",
+            "required": true,
+            "type": "string",
+            "x-example": "rock"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.GenreGuidePage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Songkick global genre guide",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/livestreams": {
+      "get": {
+        "description": "Read Songkick's public directory of upcoming livestream concerts and return its native MusicEvent records, including online attendance, event URLs and dates.",
+        "operationId": "songkick-livestreams",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.Calendar"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List upcoming Songkick livestream concerts",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/media/lookup": {
+      "get": {
+        "description": "Get a public photo or video record by media ID and kind. Returns the source caption, attribution, linked artist, and image or embed URL.",
+        "operationId": "songkick-media",
+        "parameters": [
+          {
+            "description": "Media kind",
+            "enum": [
+              "photo",
+              "video"
+            ],
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "type": "string",
+            "x-example": "photo"
+          },
+          {
+            "description": "Numeric media ID from an artist gallery or preview",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "39580911"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.MediaDetail"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Songkick photo or video",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/metros": {
+      "get": {
+        "description": "List current metro IDs, canonical slugs, genre routes and calendar periods from the source sitemap. Use the metro slug and a period from that metro to build an event calendar query.",
+        "operationId": "songkick-metros",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/definitions/songkick.MetroEntry"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Songkick metro areas and published periods",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/metros/calendar": {
+      "get": {
+        "description": "List public events for a metro area by date range, genre, or a published period. Combine genre and period when that calendar advertises the genre. Without a genre or period filter, the response includes advertised filter values when present.",
+        "operationId": "songkick-metro-calendar",
+        "parameters": [
+          {
+            "description": "Numeric metro ID or canonical slug from the metro index",
+            "in": "query",
+            "name": "metro",
+            "required": true,
+            "type": "string",
+            "x-example": "24426-uk-london"
+          },
+          {
+            "description": "Genre selector",
+            "enum": [
+              "rock",
+              "comedy",
+              "pop",
+              "hip-hop",
+              "r-and-b",
+              "indie-alternative",
+              "electronic",
+              "country",
+              "classical",
+              "metal",
+              "latin",
+              "folk",
+              "jazz",
+              "funk-soul",
+              "reggae"
+            ],
+            "in": "query",
+            "name": "genre",
+            "type": "string"
+          },
+          {
+            "description": "One of the currently published periods for this metro",
+            "in": "query",
+            "name": "period",
+            "type": "string",
+            "x-example": "this-weekend"
+          },
+          {
+            "description": "Inclusive first date in YYYY-MM-DD form",
+            "in": "query",
+            "name": "min_date",
+            "type": "string"
+          },
+          {
+            "description": "Inclusive last date in YYYY-MM-DD form",
+            "in": "query",
+            "name": "max_date",
+            "type": "string"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.MetroCalendarPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Songkick metro calendar",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/search": {
+      "get": {
+        "description": "Search upcoming or past concerts and festival occurrences, artists, venues, and cities. Leave type empty for mixed results. A festival result includes the occurrence ID and a full URL with its series and occurrence slugs. Returns the next page when the source publishes one.",
+        "operationId": "songkick-search",
+        "parameters": [
+          {
+            "description": "Search text",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "radiohead"
+          },
+          {
+            "description": "Result type. Omission or an empty value selects all results",
+            "enum": [
+              "events",
+              "past_events",
+              "artists",
+              "venues",
+              "cities"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.SearchPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Songkick events and directories",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/sitemaps": {
+      "get": {
+        "description": "List the sitemap files published by Songkick and their modification dates when present. Use a returned path with songkick_sitemap_file for its resource URLs.",
+        "operationId": "songkick-sitemap",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/definitions/songkick.SitemapEntry"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Songkick’s published sitemap files",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/sitemaps/file": {
+      "get": {
+        "description": "Read the public resource URLs in one sitemap file currently published by Songkick. Titles and IDs can be resolved with the corresponding artist, venue, metro or event detail routes.",
+        "operationId": "songkick-sitemap-file",
+        "parameters": [
+          {
+            "description": "Exact path from the published sitemap index, without the host",
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "/sitemap/artists.0.xml.gz"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/definitions/songkick.SitemapEntry"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read resource links in a Songkick sitemap file",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/suggestions": {
+      "get": {
+        "description": "Return the native suggestions for a search term, including artists, cities, upcoming events, venues, past events, and top results.",
+        "operationId": "songkick-suggestions",
+        "parameters": [
+          {
+            "description": "Non-blank text from the public search box",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "radiohead"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Songkick search suggestions",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/venues/calendar": {
+      "get": {
+        "description": "Get the venue’s upcoming concert calendar. Use the canonical venue slug and follow the source’s next page when present. The response preserves the original MusicEvent fields, including ticket offers when published.",
+        "operationId": "songkick-venue-calendar",
+        "parameters": [
+          {
+            "description": "Numeric venue ID or canonical slug from the Songkick venue URL",
+            "in": "query",
+            "name": "venue",
+            "required": true,
+            "type": "string",
+            "x-example": "17522-o2-academy-brixton"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.Calendar"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List upcoming concerts at a Songkick venue",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/venues/gigography": {
+      "get": {
+        "description": "Get past concert records from the venue’s gigography. Use the canonical venue slug and follow the source’s next page when present. Returns the native event dates, lineups, and venue data.",
+        "operationId": "songkick-venue-gigography",
+        "parameters": [
+          {
+            "description": "Numeric venue ID or canonical slug from the Songkick venue URL",
+            "in": "query",
+            "name": "venue",
+            "required": true,
+            "type": "string",
+            "x-example": "17522-o2-academy-brixton"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.Calendar"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List past concerts at a Songkick venue",
+        "tags": [
+          "songkick"
+        ]
+      }
+    },
+    "/songkick/venues/profile": {
+      "get": {
+        "description": "Get a venue record and the concerts listed on its profile, plus the header location and upcoming and past concert counts, the venue facts (website, capacity), the venue description and the photo preview. Use the canonical venue slug from venue search or from a published venue URL.",
+        "operationId": "songkick-venue",
+        "parameters": [
+          {
+            "description": "Numeric venue ID or canonical slug from the Songkick venue URL",
+            "in": "query",
+            "name": "venue",
+            "required": true,
+            "type": "string",
+            "x-example": "17522-o2-academy-brixton"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/songkick.VenueProfile"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Songkick venue and calendar",
+        "tags": [
+          "songkick"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "songkick"
+    }
+  ]
+}
